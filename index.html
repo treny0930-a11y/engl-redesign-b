@@ -54,31 +54,34 @@
   .hero{position:relative;height:clamp(520px,46.08vw,760px);container-type:size;--wh:clamp(56px,6vw,90px);
         --tx:calc((100cqw - min(1240px,83.78cqw))/2);
         --L:calc(var(--tx) + min(28.4cqw,420px));--d1:min(5.95cqw,88px);--d2:min(.81cqw,12px);
+        --ph:100cqh;--k:.3578;
+        --cw:calc(var(--ph)*.779);--hw:calc(var(--k)*var(--ph)*.39);--hh:calc(var(--k)*var(--ph)*.5);
+        --c1l:calc(var(--L) - var(--d1));--c1t:calc(var(--ph)*.135);
+        --c2l:calc(var(--L) - var(--d2));--c2t:calc(var(--ph)*.516);
         background:var(--navy);overflow:hidden}
   .hero .in{position:absolute;inset:0}
   /* 사진 3장: 항상 큰 칸 크기로 놓고, 작은 카드는 transform(이동·회전·축소)+clip-path(잘라내기)로 만든다 → 레이아웃 재계산 없음 */
-  .pic{--bw:calc(100cqw - var(--L));--cw:77.9cqh;--ox:calc((var(--bw) - var(--cw))*var(--p) + var(--cw)/2);
-       position:absolute;left:var(--L);top:0;width:var(--bw);height:100cqh;overflow:hidden;background:var(--navy);
-       transform-origin:var(--ox) 50cqh;will-change:transform,clip-path;backface-visibility:hidden;
+  .pic{--bw:calc(100cqw - var(--L));--ox:calc((var(--bw) - var(--cw))*var(--p) + var(--cw)/2);
+       position:absolute;left:var(--L);top:0;width:var(--bw);height:var(--ph);overflow:hidden;background:var(--navy);
+       transform-origin:var(--ox) calc(var(--ph)/2);will-change:transform,clip-path;backface-visibility:hidden;
        transition-property:transform,clip-path;transition-duration:calc(var(--move)*var(--s));
        transition-timing-function:cubic-bezier(.65,0,.2,1)}
   .pic img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--pc)}
   .pic.s0{z-index:1;transform:translate(0,0) rotate(0deg) scale(1);clip-path:inset(0 0 0 0 round 0px)}
-  /* 카드: 높이 35.78cqh, 너비 27.9cqh → 세로 100cqh가 35.78cqh가 되는 배율 .3578, 가로는 77.9cqh만 남기고 자름 */
-  .pic.s1{z-index:3;transform:translate(calc(12.668cqh - var(--d1) - var(--ox)),-17.68cqh) rotate(4deg) scale(.3578);
-          clip-path:inset(0 calc((var(--bw) - var(--cw))*(1 - var(--p))) 0 calc((var(--bw) - var(--cw))*var(--p)) round 4.1cqh)}
-  .pic.s2{z-index:3;transform:translate(calc(14.867cqh - var(--d2) - var(--ox)),18.73cqh) rotate(-3deg) scale(.3578);
-          clip-path:inset(0 calc((var(--bw) - var(--cw))*(1 - var(--p))) 0 calc((var(--bw) - var(--cw))*var(--p)) round 4.1cqh)}
+  .pic.s1{z-index:3;transform:translate(calc(var(--c1l) - var(--L) + var(--hw)*.99756 - var(--hh)*.06976 - var(--ox)),calc(var(--c1t) + var(--hw)*.06976 + var(--hh)*.99756 - var(--ph)/2)) rotate(4deg) scale(var(--k));
+          clip-path:inset(0 calc((var(--bw) - var(--cw))*(1 - var(--p))) 0 calc((var(--bw) - var(--cw))*var(--p)) round calc(10px / var(--k)))}
+  .pic.s2{z-index:3;transform:translate(calc(var(--c2l) - var(--L) + var(--hw)*.99863 + var(--hh)*.05234 - var(--ox)),calc(var(--c2t) - var(--hw)*.05234 + var(--hh)*.99863 - var(--ph)/2)) rotate(-3deg) scale(var(--k));
+          clip-path:inset(0 calc((var(--bw) - var(--cw))*(1 - var(--p))) 0 calc((var(--bw) - var(--cw))*var(--p)) round calc(10px / var(--k)))}
   #p0{--pc:80% 30%;--p:.8}
   #p1,#p2{--pc:50% 40%;--p:.5}
   /* 큰 칸 왼쪽 남색 페이드 */
-  .fade{position:absolute;left:var(--L);top:0;width:20cqw;height:100cqh;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(11,16,48,1),rgba(11,16,48,0))}
+  .fade{position:absolute;left:var(--L);top:0;width:20cqw;height:var(--ph);z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(11,16,48,1),rgba(11,16,48,0))}
   /* 카드 흰 테두리·그림자·캡션: 사진 위에 얹는 별도 레이어(이동이 끝나면 나타남) */
   .ring{position:absolute;z-index:4;pointer-events:none;overflow:hidden;opacity:1;transition:opacity .3s ease .05s}
-  .ring.s0{left:var(--L);top:0;width:calc(100cqw - var(--L));height:100cqh}
-  .ring.s1,.ring.s2{width:27.9cqh;height:35.78cqh;transform-origin:0 0;border:clamp(4px,.88cqh,6px) solid #fff;border-radius:clamp(8px,1.47cqh,10px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
-  .ring.s1{left:calc(var(--L) - var(--d1));top:13.5cqh;transform:rotate(4deg)}
-  .ring.s2{left:calc(var(--L) - var(--d2));top:51.6cqh;transform:rotate(-3deg)}
+  .ring.s0{left:var(--L);top:0;width:calc(100cqw - var(--L));height:var(--ph)}
+  .ring.s1,.ring.s2{width:calc(var(--hw)*2);height:calc(var(--hh)*2);transform-origin:0 0;border:clamp(3px,.88cqh,6px) solid #fff;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .ring.s1{left:var(--c1l);top:var(--c1t);transform:rotate(4deg)}
+  .ring.s2{left:var(--c2l);top:var(--c2t);transform:rotate(-3deg)}
   .ring.s1::after,.ring.s2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(11,16,48,.9),rgba(11,16,48,0))}
   .cap{position:absolute;left:12px;bottom:10px;z-index:3;color:#fff;font-size:var(--fs-md);font-weight:700;line-height:1.3}
   .ring.s0 .cap{left:auto;right:clamp(16px,1.9cqw,28px);bottom:calc(var(--wh) + 16px);font-size:var(--fs-lg);text-shadow:0 1px 8px rgba(0,0,0,.55)}
@@ -249,14 +252,103 @@
   /* 안내 배지 */
   .tag{position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(11,16,48,.92);color:#fff;font-size:var(--fs-sm);line-height:1.5;padding:9px 14px;border-radius:10px;max-width:340px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
   .tag button{margin-left:8px;border:0;background:none;color:var(--orange);font:inherit;font-weight:700;cursor:pointer}
+
+  /* ---------- 햄버거 버튼 (태블릿·모바일에서만 보임) ---------- */
+  .menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;flex:none;position:relative;margin-left:4px}
+  .menu-btn i{position:absolute;left:10px;right:10px;height:2px;background:var(--g900);border-radius:1px;transition:transform .25s,opacity .2s}
+  .menu-btn i:nth-child(1){top:14px}.menu-btn i:nth-child(2){top:21px}.menu-btn i:nth-child(3){top:28px}
+  .menu-open .menu-btn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .menu-btn i:nth-child(2){opacity:0}
+  .menu-open .menu-btn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ================= 태블릿 (~1023px) ================= */
+  @media (max-width:1023px){
+    .wrap{width:calc(100% - clamp(40px,8vw,64px))}
+    /* 헤더: 메뉴를 햄버거로 */
+    .hd .wrap{height:64px}
+    .menu-btn{display:block}
+    .gnb{display:none;position:absolute;left:calc(-1*clamp(20px,4vw,32px));right:calc(-1*clamp(20px,4vw,32px));top:64px;max-width:none;flex-direction:column;background:#fff;border-top:1px solid var(--g200);border-bottom:1px solid var(--g200);box-shadow:0 14px 24px rgba(0,0,0,.12);padding:8px clamp(20px,4vw,32px) 16px}
+    .menu-open .gnb{display:flex}
+    .gnb a{padding:14px 4px;font-size:var(--fs-lg);border-bottom:1px solid var(--g50)}
+    .wise{margin-left:auto}
+
+    /* 히어로: 위 사진 / 아래 글자 */
+    .hero{--phpx:clamp(260px,62vw,480px);height:calc(var(--phpx) + 450px);--ph:var(--phpx);--tx:clamp(20px,4vw,32px);--L:0px;--k:.3;
+          --c1l:calc(100cqw - var(--hw)*4 - 8px - var(--tx));--c1t:16px;
+          --c2l:calc(100cqw - var(--hw)*2 - var(--tx));--c2t:44px}
+    .fade{left:0;top:calc(var(--phpx) - 140px);width:100%;height:140px;background:linear-gradient(0deg,rgba(11,16,48,1),rgba(11,16,48,0))}
+    .txt{left:var(--tx);right:var(--tx);width:auto;max-width:560px;min-width:0;top:calc(var(--phpx) + 20px);bottom:auto;justify-content:flex-start}
+    h1{font-size:clamp(32px,5.2vw,48px)}
+    .slide{bottom:calc(var(--wh) + 12px)}
+    .ring.s0 .cap{bottom:auto;top:calc(var(--phpx) - 48px)}
+    .hero>.wave{height:clamp(40px,7vw,64px)}
+    .hero{--wh:clamp(40px,7vw,64px)}
+
+    /* 본문 섹션: 제목 위, 내용 아래 */
+    .row{grid-template-columns:1fr;row-gap:28px}
+    .quick ul{grid-template-columns:repeat(4,1fr)}
+    .cards4{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:36px}
+    .steps::before{display:none}
+    .cal ul{grid-template-columns:repeat(3,1fr)}
+    .n-list{grid-template-columns:repeat(2,1fr)}
+    .n-list .t{-webkit-line-clamp:3}
+    .notice .deco2{display:none}
+    .ft .sel{width:150px}
+  }
+
+  /* ================= 모바일 (~767px) ================= */
+  @media (max-width:767px){
+    .wrap{width:calc(100% - 40px)}
+    :root{--pad:56px}
+    .wise span{display:none}
+    .wise{padding:0 12px}
+    .hero{--phpx:clamp(240px,70vw,330px);height:calc(var(--phpx) + 400px);--k:.4;--tx:20px}
+    .tag{left:14px;right:14px;max-width:none}
+
+    .quick ul{grid-template-columns:repeat(2,1fr);row-gap:24px}
+    .quick li+li{border-left:0}
+    .quick li:nth-child(even){border-left:1px solid var(--g200)}
+    .btn{width:100%;justify-content:center}
+
+    /* 모자이크: 2열로 재배치 */
+    .mos{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:auto}
+    .m1{grid-column:1/3;grid-row:auto;height:clamp(200px,58vw,300px)}
+    .m2,.m3{grid-column:auto;grid-row:auto;height:clamp(120px,38vw,180px)}
+    .m4{grid-column:1/3;grid-row:auto;height:clamp(160px,46vw,240px)}
+    .m1 span,.m2 span,.m3 span,.m4 span{font-size:var(--fs-lg)}
+
+    .cards4{grid-template-columns:1fr}
+    .cls h3{min-height:0}
+    .steps{grid-template-columns:1fr;row-gap:28px;text-align:left}
+    .step{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:start}
+    .step i{margin:0;grid-row:1/3}
+    .step b{margin-top:0}
+    .step ul{margin-top:6px}
+    .cards3{grid-template-columns:1fr}
+    .admbox{flex-direction:column;align-items:flex-start}
+    .admbox a{width:100%;justify-content:center}
+    .cal ul{grid-template-columns:1fr}
+    .cal li{min-height:0;display:flex;gap:16px;align-items:baseline}
+    .cal li b{flex:none;width:4.2em}
+    .n-list{grid-template-columns:1fr}
+    .n-hd{flex-wrap:wrap;gap:12px 24px}
+    .sys ul{flex-direction:column}
+    .sys li{height:auto;padding:14px 0}
+    .sys li+li{border-left:0;border-top:1px solid var(--g200)}
+    .ft-top,.ft-bot{flex-direction:column;align-items:flex-start}
+    .ft .sels{width:100%}
+    .ft .sel{flex:1;width:auto}
+  }
 </style>
 </head>
 <body>
 
   <header class="hd"><div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt="동국대학교"><b>영어영문학과</b></a>
-    <nav class="gnb"><a href="#">학과 소개</a><a href="#adm">입학 및 편입학</a><a href="#road">교육 및 학사</a><a href="#career">졸업 및 진로</a><a href="#life">학과 활동</a><a href="#life">학생 활동</a><a href="#notice">공지</a></nav>
-    <a class="wise" href="https://www.dongguk.ac.kr" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6.5 9 2.5l7 4M3.5 7.5v6M7 7.5v6M11 7.5v6M14.5 7.5v6M2 15.5h14"/></svg>동국대 WISE</a>
+    <nav class="gnb" id="gnb"><a href="#">학과 소개</a><a href="#adm">입학 및 편입학</a><a href="#road">교육 및 학사</a><a href="#career">졸업 및 진로</a><a href="#life">학과 활동</a><a href="#life">학생 활동</a><a href="#notice">공지</a></nav>
+    <a class="wise" href="https://www.dongguk.ac.kr" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6.5 9 2.5l7 4M3.5 7.5v6M7 7.5v6M11 7.5v6M14.5 7.5v6M2 15.5h14"/></svg><span>동국대 WISE</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
   </div></header>
 
   <section class="hero" id="stage"><div class="in" id="hero">
@@ -412,6 +504,9 @@
     else{mark();schedule();}
   });
 
+  var menuBtn=document.getElementById('menuBtn');
+  menuBtn.onclick=function(){var o=document.body.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');};
+  document.getElementById('gnb').addEventListener('click',function(e){if(e.target.tagName==='A'){document.body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded',false);}});
   document.getElementById('tagx').onclick=function(){document.getElementById('tag').style.display='none';};
   window.addEventListener('resize',fit);
   fit();
