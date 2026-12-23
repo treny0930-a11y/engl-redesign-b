@@ -13,32 +13,44 @@
   :root{
     --navy:#0B1030; --orange:#FF7A00; --orange-t:#B45309;
     --g900:#1F2328; --g600:#3F454D; --g200:#E3E5E8; --g50:#F5F6F8;
-    --s:1; --interval:4s; --move:.9s; --ex:0px;
+    --s:1; --interval:4s; --move:.9s; --ex:0px; --k:1;
+
+    /* ── 글자 크기 토큰: 최소·최대는 모두 짝수(px), 사이는 화면 폭(vw)에 따라 자동 ── */
+    --fs-xl:  clamp(24px, 1.89vw, 28px);  /* 배너·학사일정 제목 */
+    --fs-h2:  clamp(28px, 2.43vw, 36px);  /* 섹션 제목 */
+    --fs-h3:  clamp(20px, 1.62vw, 24px);  /* 카드 제목·바로가기 제목·날짜 */
+    --fs-h4:  clamp(18px, 1.35vw, 20px);  /* 로드맵 학년 제목 */
+    --fs-lg:  clamp(16px, 1.22vw, 18px);  /* 본문·목록·버튼 */
+    --fs-md:  clamp(14px, 1.08vw, 16px);  /* 보조 설명·라벨 */
+    --fs-sm:  14px;                       /* 가장 작은 글자(바닥) */
+    --lh-t: 1.35; --lh-b: 1.65;
+    --pad: clamp(56px, 5.4vw, 80px);      /* 섹션 위아래 여백 */
+    --gap: clamp(10px, 1.08vw, 16px);     /* 카드 사이 간격 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--g900);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+  body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--g900);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;font-size:var(--fs-lg);line-height:var(--lh-b)}
   a{color:inherit;text-decoration:none}
   ul{list-style:none}
-  #viewport{width:100%;overflow:hidden}
-  #page{transform-origin:0 0}
-  .in{position:relative;width:1480px;margin:0 auto}
+  /* 가로 폭: 1480 화면에서 1240, 그보다 좁으면 비율로 줄어듦 (히어로 글자 위치와 같은 선) */
+  .wrap{width:min(1240px,83.78vw);margin:0 auto;position:relative}
+  .wave{display:block}
 
   /* ---------- 헤더 ---------- */
-  .hd{position:relative;z-index:30;background:#fff;height:88px;border-bottom:1px solid transparent}
-  .hd .in{height:88px;display:flex;align-items:center}
-  .brand{position:absolute;left:120px;top:28px;display:flex;align-items:center;gap:12px;height:30px}
-  .brand img{width:83px;height:26px;display:block}
-  .brand b{font-size:20px;font-weight:700;letter-spacing:-.01em}
-  .gnb{position:absolute;left:334px;top:30px;display:flex}
-  .gnb a{width:126px;text-align:center;font-size:16px;font-weight:700;line-height:26px;position:relative}
+  .hd{position:relative;z-index:30;background:#fff}
+  .hd .wrap{display:flex;align-items:center;height:clamp(68px,5.95vw,88px);gap:clamp(20px,2.4vw,36px)}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .brand img{width:clamp(64px,5.6vw,83px);height:auto;display:block}
+  .brand b{font-size:var(--fs-h3);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .gnb{display:flex;flex:1;justify-content:space-between;max-width:882px}
+  .gnb a{font-size:var(--fs-lg);font-weight:700;line-height:1.5;white-space:nowrap}
   .gnb a:hover{color:var(--orange-t)}
-  .wise{position:absolute;left:1227px;top:24px;height:40px;width:133px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;padding-left:16px}
+  .wise{margin-left:auto;flex:none;height:40px;border-radius:8px;background:var(--navy);color:#fff;font-size:var(--fs-sm);font-weight:700;display:flex;align-items:center;gap:8px;padding:0 16px}
   .wise svg{width:18px;height:18px}
 
   /* ---------- 히어로 ---------- */
-  .hero{position:relative;height:682px;background:var(--navy);overflow:hidden}
-  .hero .in{height:682px}
+  .hero{position:relative;height:calc(682px*var(--k));background:var(--navy);overflow:hidden}
+  .hero .in{position:relative;width:1480px;height:682px;margin:0 auto;transform:scale(var(--k));transform-origin:0 0}
   /* 사진 3장: 항상 큰 칸 크기로 놓고, 작은 카드는 transform(이동·회전·축소)+clip-path(잘라내기)로 만든다 → 레이아웃 재계산 없음 */
   :root{--B:calc(940px + var(--ex))}
   .pic{position:absolute;left:540px;top:0;width:var(--B);height:682px;overflow:hidden;background:var(--navy);
@@ -85,8 +97,8 @@
   .bars:not(.run) button.on::after{transform:scaleX(1)}
   @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-  .wave{position:absolute;left:0;bottom:-1px;width:100%;height:90px;z-index:6;display:block}
-  .wave.s{height:50px}
+  .wave{position:absolute;left:0;bottom:-1px;width:100%;height:calc(90px*var(--k));z-index:6;display:block}
+  .wave.s{height:clamp(32px,3.4vw,50px)}
 
   @keyframes photoIn{from{opacity:0}to{opacity:1}}
   @keyframes photoZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
@@ -108,140 +120,135 @@
   @media (prefers-reduced-motion:reduce){.play *{animation:none !important}.pic,.ring{transition:none !important}}
 
   /* ---------- 바로가기 ---------- */
-  .quick{height:190px;padding-top:50px}
-  .quick ul{margin:0 auto;width:1240px;display:flex}
-  .quick li{flex:1;height:126px;text-align:center;position:relative}
-  .quick li+li::before{content:"";position:absolute;left:0;top:20px;width:1px;height:96px;background:var(--g200)}
-  .quick a{display:block;height:100%}
-  .quick svg{width:52px;height:52px;display:block;margin:0 auto;stroke:var(--orange);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+  .quick{padding:calc(var(--pad)*.65) 0 calc(var(--pad)*.5)}
+  .quick ul{display:grid;grid-template-columns:repeat(4,1fr)}
+  .quick li+li{border-left:1px solid var(--g200)}
+  .quick a{display:block;text-align:center;padding:8px 8px 4px}
+  .quick svg{width:clamp(44px,3.5vw,52px);height:auto;aspect-ratio:1;display:block;margin:0 auto;stroke:var(--orange);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
   .quick a:hover svg{transform:translateY(-4px)}
-  .quick b{display:block;margin-top:16px;font-size:24px;line-height:34px;font-weight:700}
-  .quick span{display:block;margin-top:4px;font-size:16px;line-height:24px;color:var(--g600)}
+  .quick b{display:block;margin-top:16px;font-size:var(--fs-h3);line-height:var(--lh-t);font-weight:700}
+  .quick span{display:block;margin-top:4px;font-size:var(--fs-md);line-height:1.5;color:var(--g600)}
 
   /* ---------- 공통 섹션 ---------- */
-  .sec{position:relative}
-  .sec .in{height:100%}
-  .head{position:absolute;left:120px;top:80px;width:300px}
-  .eb{font-size:16px;line-height:24px;font-weight:700;color:var(--orange-t)}
+  .sec{position:relative;padding:var(--pad) 0}
+  .row{display:grid;grid-template-columns:300fr 901fr;column-gap:4.76%;align-items:start}
+  .eb{font-size:var(--fs-md);line-height:1.5;font-weight:700;color:var(--orange-t)}
   .navy .eb{color:var(--orange)}
-  .head h2{margin-top:14px;font-size:36px;line-height:48px;font-weight:700;letter-spacing:-.01em}
-  .head p{margin-top:14px;width:300px;font-size:18px;line-height:30px;color:var(--g600)}
+  .head h2{margin-top:14px;font-size:var(--fs-h2);line-height:1.35;font-weight:700;letter-spacing:-.01em}
+  .head p{margin-top:14px;font-size:var(--fs-lg);line-height:var(--lh-b);color:var(--g600)}
+  .navy{background:var(--navy)}
   .navy .head h2{color:#fff}
   .navy .head p{color:rgba(255,255,255,.92)}
-  .btn{display:inline-flex;align-items:center;margin-top:16px;height:52px;padding:0 24px;border:1px solid #9AA0A8;border-radius:8px;font-size:18px;font-weight:700;background:#fff;transition:background .2s,border-color .2s,color .2s}
+  .btn{display:inline-flex;align-items:center;margin-top:16px;min-height:52px;padding:0 24px;border:1px solid #9AA0A8;border-radius:8px;font-size:var(--fs-lg);font-weight:700;background:#fff;transition:background .2s,border-color .2s}
   .btn:hover{border-color:var(--navy);background:var(--g50)}
   .navy .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
   .navy .btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-  .body{position:absolute;left:459px;top:80px;width:901px}
-  .navy{background:var(--navy)}
+  .sec>.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(32px,3.4vw,50px)}
+  .navy.hasw{padding-bottom:calc(var(--pad) + clamp(32px,3.4vw,50px))}
 
   /* 캠퍼스 라이프 */
-  .life{height:600px}
-  .mos{display:grid;grid-template-columns:370px 280px 219px;grid-template-rows:212px 212px;gap:16px;height:440px}
-  .card{position:relative;overflow:hidden;border-radius:14px;background:var(--navy)}
+  .mos{display:grid;grid-template-columns:370fr 280fr 219fr;grid-template-rows:1fr 1fr;gap:var(--gap);aspect-ratio:901/440}
+  .card{position:relative;overflow:hidden;border-radius:14px;background:var(--navy);min-height:0}
   .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .card:hover img{transform:scale(1.05)}
   .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(0deg,rgba(11,16,48,.88),rgba(11,16,48,0))}
-  .card span{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff;font-size:20px;font-weight:700}
+  .card span{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff;font-size:var(--fs-h3);font-weight:700;line-height:1.3}
   .m1{grid-column:1;grid-row:1/3}.m2{grid-column:2;grid-row:1}.m3{grid-column:2;grid-row:2}.m4{grid-column:3;grid-row:1/3}
-  .m1 img{object-position:50% 40%}
   .m4 img{object-position:42% 40%}
 
   /* 수업 카드 */
-  .learn{height:430px}
-  .cards4{display:grid;grid-template-columns:repeat(4,213px);gap:16px;height:260px}
-  .cls{position:relative;background:#fff;border-radius:14px;padding:44px 20px 0;transition:transform .25s,box-shadow .25s}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+  .cls{position:relative;background:#fff;border-radius:14px;padding:clamp(36px,3vw,44px) clamp(14px,1.35vw,20px) clamp(20px,2vw,28px);transition:transform .25s,box-shadow .25s}
   .cls:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.25)}
-  .cls::before{content:"";position:absolute;left:20px;top:24px;width:32px;height:4px;border-radius:2px;background:var(--orange)}
-  .cls h3{font-size:24px;line-height:32px;font-weight:700;min-height:64px;letter-spacing:-.02em}
-  .cls p{margin-top:14px;font-size:18px;line-height:28px;color:var(--g600);width:182px}
+  .cls::before{content:"";position:absolute;left:clamp(14px,1.35vw,20px);top:24px;width:32px;height:4px;border-radius:2px;background:var(--orange)}
+  .cls h3{font-size:var(--fs-h3);line-height:var(--lh-t);font-weight:700;letter-spacing:-.02em;min-height:calc(2*1.35em)}
+  .cls p{margin-top:14px;font-size:var(--fs-lg);line-height:1.6;color:var(--g600)}
 
   /* 로드맵 */
-  .road{height:430px;background:var(--g50)}
-  .steps{position:relative;display:grid;grid-template-columns:repeat(4,213px);gap:16px;text-align:center;height:232px}
-  .steps::before{content:"";position:absolute;left:106px;top:23px;width:690px;height:2px;background:rgba(255,122,0,.45)}
-  .step i{position:relative;display:flex;margin:0 auto;width:48px;height:48px;border-radius:50%;background:var(--orange);color:var(--navy);font-style:normal;font-weight:700;font-size:16px;align-items:center;justify-content:center;transition:transform .25s}
+  .road{background:var(--g50)}
+  .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);text-align:center}
+  .steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:23px;height:2px;background:rgba(255,122,0,.45)}
+  .step i{position:relative;display:flex;margin:0 auto;width:48px;height:48px;border-radius:50%;background:var(--orange);color:var(--navy);font-style:normal;font-weight:700;font-size:var(--fs-lg);align-items:center;justify-content:center;transition:transform .25s}
   .step:hover i{transform:scale(1.12)}
-  .step b{display:block;margin-top:22px;font-size:20px;line-height:28px;font-weight:700}
+  .step b{display:block;margin-top:22px;font-size:var(--fs-h4);line-height:var(--lh-t);font-weight:700}
   .step ul{margin-top:12px}
-  .step li{font-size:18px;line-height:30px;color:var(--g900)}
+  .step li{font-size:var(--fs-lg);line-height:1.7;color:var(--g900)}
 
   /* 진로 */
-  .career{height:520px}
-  .cards3{display:grid;grid-template-columns:289px 289px 289px;gap:17px;height:260px}
-  .cars{position:relative;background:#fff;border-radius:14px;padding:44px 24px 0}
-  .cars::before{content:"";position:absolute;left:24px;top:24px;width:32px;height:4px;border-radius:2px;background:var(--orange)}
-  .cars h3{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .cars{position:relative;background:#fff;border-radius:14px;padding:clamp(36px,3vw,44px) clamp(16px,1.6vw,24px) clamp(20px,2vw,28px)}
+  .cars::before{content:"";position:absolute;left:clamp(16px,1.6vw,24px);top:24px;width:32px;height:4px;border-radius:2px;background:var(--orange)}
+  .cars h3{font-size:var(--fs-h3);line-height:var(--lh-t);font-weight:700;letter-spacing:-.02em}
   .cars ul{margin-top:16px}
-  .cars li{font-size:18px;line-height:30px;color:var(--g900)}
-  .where{margin-top:40px}
-  .where small{display:block;font-size:16px;line-height:24px;font-weight:700;color:var(--orange)}
-  .where b{display:block;margin-top:8px;font-size:24px;line-height:34px;font-weight:700;color:#fff}
+  .cars li{font-size:var(--fs-lg);line-height:1.7;color:var(--g900)}
+  .where{margin-top:clamp(28px,2.7vw,40px)}
+  .where small{display:block;font-size:var(--fs-md);line-height:1.5;font-weight:700;color:var(--orange)}
+  .where b{display:block;margin-top:8px;font-size:var(--fs-h3);line-height:1.5;font-weight:700;color:#fff}
 
   /* 입학 + 학사일정 */
-  .adm{height:592px;background:#fff}
-  .admbox{position:absolute;left:120px;top:80px;width:1240px;height:136px;border-radius:14px;background:var(--navy);color:#fff}
-  .admbox h3{position:absolute;left:48px;top:30px;font-size:28px;line-height:38px;font-weight:700}
-  .admbox p{position:absolute;left:48px;top:74px;font-size:18px;line-height:28px;color:rgba(255,255,255,.92)}
-  .admbox a{position:absolute;right:48px;top:42px;height:52px;padding:0 28px;border-radius:8px;background:var(--orange);color:var(--navy);font-weight:700;font-size:18px;display:flex;align-items:center}
+  .adm{background:#fff}
+  .admbox{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-radius:14px;background:var(--navy);color:#fff;padding:clamp(24px,2.6vw,36px) clamp(28px,3.2vw,48px)}
+  .admbox h3{font-size:var(--fs-xl);line-height:var(--lh-t);font-weight:700}
+  .admbox p{margin-top:6px;font-size:var(--fs-lg);line-height:1.6;color:rgba(255,255,255,.92)}
+  .admbox a{height:52px;padding:0 28px;border-radius:8px;background:var(--orange);color:var(--navy);font-weight:700;font-size:var(--fs-lg);display:flex;align-items:center;flex:none}
   .admbox a:hover{filter:brightness(1.08)}
-  .cal{position:absolute;left:120px;top:296px;width:1240px;height:216px;border-radius:14px;background:var(--g50)}
-  .cal h3{position:absolute;left:28px;top:22px;font-size:28px;line-height:38px;font-weight:700}
-  .cal .more{position:absolute;right:28px;top:30px;font-size:16px;line-height:24px;color:var(--g600)}
-  .cal ul{position:absolute;left:28px;top:74px;width:1184px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .cal li{height:114px;background:#fff;border-radius:8px;padding:16px}
-  .cal li b{display:block;font-size:24px;line-height:30px;font-weight:700;color:var(--orange-t)}
-  .cal li span{display:block;margin-top:2px;font-size:18px;line-height:26px}
+  .cal{margin-top:var(--pad);border-radius:14px;background:var(--g50);padding:24px clamp(16px,2.3vw,28px) clamp(16px,1.9vw,28px)}
+  .cal .ch{display:flex;align-items:baseline;justify-content:space-between}
+  .cal h3{font-size:var(--fs-xl);line-height:var(--lh-t);font-weight:700}
+  .cal .more{font-size:var(--fs-md);color:var(--g600)}
+  .cal ul{margin-top:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .cal li{background:#fff;border-radius:8px;padding:16px;min-height:114px}
+  .cal li b{display:block;font-size:var(--fs-h3);line-height:1.3;font-weight:700;color:var(--orange-t)}
+  .cal li span{display:block;margin-top:2px;font-size:var(--fs-lg);line-height:1.5}
 
   /* NOTICE (학교 틀 유지) */
-  .notice{height:600px;background:#F4F1EA;overflow:hidden}
+  .notice{position:relative;background:#F4F1EA;overflow:hidden;padding:clamp(32px,2.7vw,40px) 0 clamp(40px,3.4vw,50px)}
   .notice .deco1{position:absolute;left:-120px;top:-60px;width:460px;height:260px;background:#E8E3D8;transform:skewX(-28deg)}
-  .notice .deco2{position:absolute;right:140px;top:300px;width:200px;height:380px;background:rgba(204,153,0,.45);transform:skewX(-24deg)}
-  .notice .in{height:600px}
-  .n-top{position:absolute;left:120px;top:40px;font-size:18px;line-height:24px}
-  .n-title{position:absolute;left:120px;top:72px;font-family:"Noto Serif",serif;font-style:italic;font-weight:700;font-size:44px;line-height:60px;color:#896601}
-  .n-tabs{position:absolute;left:370px;top:85px;display:flex;gap:40px;font-size:18px;line-height:27px}
+  .notice .deco2{position:absolute;right:140px;bottom:-80px;width:200px;height:380px;background:rgba(204,153,0,.45);transform:skewX(-24deg)}
+  .n-top{font-size:var(--fs-lg);line-height:1.5}
+  .n-hd{display:flex;align-items:flex-end;gap:clamp(24px,3.4vw,50px);padding-bottom:24px;border-bottom:1px solid #CC9900}
+  .n-title{font-family:"Noto Serif",serif;font-style:italic;font-weight:700;font-size:clamp(36px,3vw,44px);line-height:1.2;color:#896601}
+  .n-tabs{display:flex;gap:clamp(24px,2.7vw,40px);font-size:var(--fs-lg);line-height:1.5;padding-bottom:6px}
   .n-tabs a:first-child{color:#896601;border-bottom:2px solid #CC9900;padding-bottom:2px}
   .n-tabs a:last-child{color:#666}
-  .n-line{position:absolute;left:120px;top:160px;width:1240px;height:1px;background:#CC9900}
-  .n-list{position:absolute;left:120px;top:191px;width:1240px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:0;row-gap:60px}
-  .n-list li a{display:flex;gap:20px;align-items:flex-start;width:420px;padding-top:15px;position:relative}
-  .n-list .date{flex:none;width:90px;height:90px;margin-top:-15px;background:#fff;border:1px solid #C2BBB6;text-align:center;font-family:"Noto Serif",serif;font-style:italic;font-weight:600;font-size:16px;color:#666;padding-top:25px;line-height:20px}
-  .n-list .date small{display:block;font-size:13px;margin-top:4px;color:#999}
-  .n-list .t{width:310px;font-size:18px;line-height:31px;color:#222;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .n-list li a:hover .t{color:#896601;text-decoration:underline}
-  .n-more{position:absolute;left:650px;top:498px;width:180px;height:53px;background:#CC9900;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .n-list{margin-top:clamp(24px,2.1vw,31px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px) clamp(16px,2vw,24px)}
+  .n-list a{display:flex;gap:clamp(12px,1.35vw,20px);align-items:flex-start}
+  .n-list .date{flex:none;width:clamp(72px,6.1vw,90px);aspect-ratio:1;background:#fff;border:1px solid #C2BBB6;text-align:center;font-family:"Noto Serif",serif;font-style:italic;font-weight:600;font-size:var(--fs-md);color:#666;padding-top:clamp(18px,1.7vw,25px);line-height:1.3}
+  .n-list .date small{display:block;font-size:var(--fs-sm);margin-top:4px;color:#999}
+  .n-list .t{font-size:var(--fs-lg);line-height:1.7;color:#222;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .n-list a:hover .t{color:#896601;text-decoration:underline}
+  .n-more{display:flex;align-items:center;justify-content:center;width:180px;height:53px;margin:clamp(32px,3.4vw,50px) auto 0;background:#CC9900;color:#fff;font-size:var(--fs-md)}
   .n-more:hover{background:#896601}
 
   /* 학교 시스템 */
-  .sys{height:144px}
-  .sys ul{width:1240px;margin:0 auto;display:flex;padding-top:44px}
-  .sys li{flex:1;height:56px;display:flex;align-items:center;justify-content:center;position:relative}
-  .sys li+li::before{content:"";position:absolute;left:0;top:0;width:1px;height:56px;background:var(--g200)}
-  .sys a{display:flex;align-items:center;gap:20px;font-size:22px;font-weight:700}
-  .sys svg{width:44px;height:44px;fill:none;stroke:var(--g900);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .sys{padding:clamp(32px,3vw,44px) 0}
+  .sys ul{display:flex}
+  .sys li{flex:1;height:56px;display:flex;align-items:center;justify-content:center}
+  .sys li+li{border-left:1px solid var(--g200)}
+  .sys a{display:flex;align-items:center;gap:clamp(12px,1.35vw,20px);font-size:var(--fs-h3);font-weight:700}
+  .sys svg{width:clamp(36px,3vw,44px);height:auto;aspect-ratio:1;fill:none;stroke:var(--g900);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .sys a:hover{color:var(--orange-t)}
   .sys a:hover svg{stroke:var(--orange-t)}
 
-  /* 푸터 */
-  .ft{height:144px;border-top:2px solid #C9CDD2;background:#fff}
-  .ft .in{height:142px}
-  .ft .links{position:absolute;left:120px;top:21px;display:flex;gap:20px;font-size:12px;line-height:18px;color:#555}
+  /* 푸터 (학교 틀: 글자 크기도 학교 사이트 기준으로 작게 유지) */
+  .ft{border-top:2px solid #C9CDD2;background:#fff;font-size:var(--fs-sm);line-height:1.6;color:#555}
+  .ft-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid var(--g200)}
+  .ft .links{display:flex;gap:20px;flex-wrap:wrap}
   .ft .links a:first-child{color:#CC9900;font-weight:700}
-  .ft .div{position:absolute;left:0;right:0;top:59px;height:1px;background:var(--g200)}
-  .ft .sel{position:absolute;top:9px;width:170px;height:40px;border:1px solid #C9CDD2;font-size:12px;line-height:38px;padding-left:13px;color:#666}
-  .ft .addr{position:absolute;left:120px;top:80px;font-size:12px;line-height:21px;color:#666}
-  .sns{position:absolute;top:82px;display:block;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .ft .sels{display:flex;gap:4px}
+  .ft .sel{width:170px;height:40px;border:1px solid #C9CDD2;line-height:38px;padding-left:13px;color:#666}
+  .ft-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0 24px;color:#666}
+  .sns{display:flex;gap:8px}
+  .sns a{width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:var(--fs-sm);display:flex;align-items:center;justify-content:center}
 
   /* 안내 배지 */
-  .tag{position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(11,16,48,.92);color:#fff;font-size:12px;line-height:1.5;padding:9px 14px;border-radius:10px;max-width:320px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .tag button{margin-left:8px;border:0;background:none;color:var(--orange);font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+  .tag{position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(11,16,48,.92);color:#fff;font-size:var(--fs-sm);line-height:1.5;padding:9px 14px;border-radius:10px;max-width:340px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .tag button{margin-left:8px;border:0;background:none;color:var(--orange);font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="viewport"><div id="page">
 
-  <header class="hd"><div class="in">
+  <header class="hd"><div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt="동국대학교"><b>영어영문학과</b></a>
     <nav class="gnb"><a href="#">학과 소개</a><a href="#adm">입학 및 편입학</a><a href="#road">교육 및 학사</a><a href="#career">졸업 및 진로</a><a href="#life">학과 활동</a><a href="#life">학생 활동</a><a href="#notice">공지</a></nav>
     <a class="wise" href="https://www.dongguk.ac.kr" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6.5 9 2.5l7 4M3.5 7.5v6M7 7.5v6M11 7.5v6M14.5 7.5v6M2 15.5h14"/></svg>동국대 WISE</a>
@@ -267,16 +274,16 @@
   <svg class="wave" viewBox="0 0 1480 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42 L1480 92 L0 92 Z" fill="#fff"/><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42" fill="none" stroke="#FF7A00" stroke-opacity=".7" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
   </section>
 
-  <section class="quick" id="top2"><ul>
+  <section class="quick"><div class="wrap"><ul>
     <li><a href="#adm"><svg viewBox="0 0 52 52"><path d="M26 11 4 22l22 11 22-11z"/><path d="M12 27v10c0 3 6 6 14 6s14-3 14-6V27M48 22v13"/></svg><b>입학 안내</b><span>신입학 · 편입학</span></a></li>
     <li><a href="#adm"><svg viewBox="0 0 52 52"><rect x="7" y="18" width="38" height="9" rx="2"/><path d="M9 27v17h34V27M26 18v26M26 18c-4-9-14-9-14-3s9 3 14 3zM26 18c4-9 14-9 14-3s-9 3-14 3z"/></svg><b>장학 제도</b><span>국가 · 교내 · 학과 장학</span></a></li>
     <li><a href="#career"><svg viewBox="0 0 52 52"><rect x="6" y="15" width="40" height="28" rx="3"/><path d="M19 15v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M6 28h40"/></svg><b>졸업 후 진로</b><span>교육 · 무역 · 공공 분야</span></a></li>
     <li><a href="#life"><svg viewBox="0 0 52 52"><circle cx="26" cy="21" r="12"/><path d="M19 31l-4 15 11-6 11 6-4-15"/></svg><b>학생 활동</b><span>학생회 · 동아리 · 비교과</span></a></li>
-  </ul></section>
+  </ul></div></section>
 
-  <section class="sec life" id="life"><div class="in">
+  <section class="sec life" id="life"><div class="wrap row">
     <div class="head"><div class="eb">캠퍼스 라이프</div><h2>선배들은<br>이렇게 지내요</h2><p>MT, 체전, 연등축제까지.<br>학과에서 함께한 순간입니다.</p><a class="btn" href="https://engl.dongguk.ac.kr/" target="_blank" rel="noopener">갤러리 보기 →</a></div>
-    <div class="body mos">
+    <div class="mos">
       <a class="card m1" href="#"><img src="img/lantern.jpg" alt="형산강 연등축제"><span>형산강 연등축제</span></a>
       <a class="card m2" href="#"><img src="img/mt1.jpg" alt="2026-1학기 MT"><span>2026-1학기 MT</span></a>
       <a class="card m3" href="#"><img src="img/mt2.jpg" alt="MT 바닷가"><span>MT 바닷가</span></a>
@@ -284,21 +291,21 @@
     </div>
   </div></section>
 
-  <section class="sec learn navy"><div class="in">
+  <section class="sec navy hasw"><div class="wrap row">
     <div class="head"><div class="eb">전공 수업</div><h2>영어영문학과에서는<br>이런 걸 해요</h2><p>영어를 읽고 쓰는 것을 넘어<br>문화와 콘텐츠까지 다룹니다.</p><a class="btn" href="#road">학과 소개 →</a></div>
-    <div class="body cards4">
-      <div class="cls"><h3>미드로 배우는<br>미국 문화</h3><p>영미 드라마와 문화로<br>말과 배경을 함께<br>익힙니다.</p></div>
-      <div class="cls"><h3>번역과 창작</h3><p>영어 글을 우리말로<br>옮기고 직접<br>써 봅니다.</p></div>
-      <div class="cls"><h3>영어 콘텐츠<br>만들기</h3><p>영어 교육 콘텐츠를<br>기획하고<br>제작합니다.</p></div>
-      <div class="cls"><h3>영어 선생님이<br>되는 길</h3><p>교직 과정을 통해<br>교사를 준비합니다.</p></div>
+    <div class="cards4">
+      <div class="cls"><h3>미드로 배우는<br>미국 문화</h3><p>영미 드라마와 문화로 말과 배경을 함께 익힙니다.</p></div>
+      <div class="cls"><h3>번역과 창작</h3><p>영어 글을 우리말로 옮기고 직접 써 봅니다.</p></div>
+      <div class="cls"><h3>영어 콘텐츠<br>만들기</h3><p>영어 교육 콘텐츠를 기획하고 제작합니다.</p></div>
+      <div class="cls"><h3>영어 선생님이<br>되는 길</h3><p>교직 과정을 통해 교사를 준비합니다.</p></div>
     </div>
   </div>
-  <svg class="wave s" viewBox="0 0 1480 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42 L1480 92 L0 92 Z" fill="#F5F6F8"/><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42" fill="none" stroke="#FF7A00" stroke-opacity=".7" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="wave" viewBox="0 0 1480 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42 L1480 92 L0 92 Z" fill="#F5F6F8"/><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42" fill="none" stroke="#FF7A00" stroke-opacity=".7" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
   </section>
 
-  <section class="sec road" id="road"><div class="in">
+  <section class="sec road" id="road"><div class="wrap row">
     <div class="head"><div class="eb">4년 로드맵</div><h2>1학년부터<br>4학년까지</h2><p>전공 교육과정 총괄표에서<br>주요 과목을 골랐습니다.</p><a class="btn" href="https://engl.dongguk.ac.kr/" target="_blank" rel="noopener">교육과정 전체 보기 →</a></div>
-    <div class="body steps">
+    <div class="steps">
       <div class="step"><i>01</i><b>1학년 · 기초 다지기</b><ul><li>영어듣기연습</li><li>기본영어연습</li><li>글로벌어문학의이해</li></ul></div>
       <div class="step"><i>02</i><b>2학년 · 전공 입문</b><ul><li>영문학개론</li><li>영어학개론</li><li>영어회화</li><li>영문번역입문</li></ul></div>
       <div class="step"><i>03</i><b>3학년 · 써먹는 영어</b><ul><li>영미문화</li><li>영미드라마의이해</li><li>번역과창작</li><li>영어교육콘텐츠개발</li></ul></div>
@@ -306,9 +313,9 @@
     </div>
   </div></section>
 
-  <section class="sec career navy" id="career"><div class="in">
+  <section class="sec navy hasw" id="career"><div class="wrap row">
     <div class="head"><div class="eb">졸업 후 진로</div><h2>졸업하면<br>어디로 갈까요?</h2><p>영어교육부터 무역, 공공기관까지.<br>복수전공으로 길을 넓힙니다.</p><a class="btn" href="#career">진로 안내 →</a></div>
-    <div class="body">
+    <div>
       <div class="cards3">
         <div class="cars"><h3>영어교육 · 콘텐츠</h3><ul><li>초·중·고 영어교사</li><li>영어 콘텐츠 기획·제작</li><li>영어학습 앱·온라인 교육</li><li>번역·출판</li></ul></div>
         <div class="cars"><h3>글로벌 비즈니스 · 무역</h3><ul><li>무역회사·해외사업부</li><li>국제 박람회·전시 기획</li><li>글로벌 마케팅·브랜딩</li><li>물류·수출입 기관</li></ul></div>
@@ -317,21 +324,19 @@
       <div class="where"><small>졸업생이 일하는 곳</small><b>코레일 · 동국대학교병원 · 아시아나항공 · 전북FC · 광주FC · 젠틀몬스터</b></div>
     </div>
   </div>
-  <svg class="wave s" viewBox="0 0 1480 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42 L1480 92 L0 92 Z" fill="#fff"/><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42" fill="none" stroke="#FF7A00" stroke-opacity=".7" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="wave" viewBox="0 0 1480 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42 L1480 92 L0 92 Z" fill="#fff"/><path d="M0 28 C200 0 430 10 660 44 C900 76 1200 68 1480 42" fill="none" stroke="#FF7A00" stroke-opacity=".7" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
   </section>
 
-  <section class="sec adm" id="adm"><div class="in">
-    <div class="admbox"><h3>영어영문학과 입학을 준비하고 있나요?</h3><p>입학·편입학 정보와 학과 소개를 한곳에서 확인하세요.</p><a href="https://engl.dongguk.ac.kr/" target="_blank" rel="noopener">입학 안내 보기</a></div>
-    <div class="cal"><h3>학사일정</h3><a class="more" href="#">전체 일정 +</a>
+  <section class="sec adm" id="adm"><div class="wrap">
+    <div class="admbox"><div><h3>영어영문학과 입학을 준비하고 있나요?</h3><p>입학·편입학 정보와 학과 소개를 한곳에서 확인하세요.</p></div><a href="https://engl.dongguk.ac.kr/" target="_blank" rel="noopener">입학 안내 보기</a></div>
+    <div class="cal"><div class="ch"><h3>학사일정</h3><a class="more" href="#">전체 일정 +</a></div>
       <ul><li><b>12.14</b><span>종강</span></li><li><b>12.22</b><span>겨울 방학</span></li><li><b>12.22</b><span>겨울 계절학기</span></li><li><b>12.23</b><span>2027-1학기 캠퍼스 간 학점교류 신청</span></li><li><b>12.29</b><span>2학기 성적처리(공시, 정정)</span></li></ul>
     </div>
   </div></section>
 
-  <section class="sec notice" id="notice"><i class="deco1"></i><i class="deco2"></i><div class="in">
+  <section class="notice" id="notice"><i class="deco1"></i><i class="deco2"></i><div class="wrap">
     <p class="n-top">영어영문학과의 최신 소식을 알려드립니다 !</p>
-    <h2 class="n-title">NOTICE</h2>
-    <div class="n-tabs"><a href="#">학과 공지</a><a href="#">채용 정보</a></div>
-    <div class="n-line"></div>
+    <div class="n-hd"><h2 class="n-title">NOTICE</h2><div class="n-tabs"><a href="#">학과 공지</a><a href="#">채용 정보</a></div></div>
     <ul class="n-list">
       <li><a href="#"><span class="date">12.07<small>2026</small></span><span class="t">2026학년도 겨울 계절학기 4학년 특별 수강신청 기간 운영 안내</span></a></li>
       <li><a href="#"><span class="date">12.07<small>2026</small></span><span class="t">2026-2학기 학부 강의평가 시행 안내</span></a></li>
@@ -343,30 +348,22 @@
     <a class="n-more" href="#">더 많은 공지보기</a>
   </div></section>
 
-  <section class="sys"><ul>
+  <section class="sys"><div class="wrap"><ul>
     <li><a href="#"><svg viewBox="0 0 44 44"><rect x="5" y="7" width="34" height="23" rx="2"/><path d="M16 38h12M22 30v8"/></svg>엔드림스</a></li>
     <li><a href="#"><svg viewBox="0 0 44 44"><path d="M22 11c-4-3-11-3-16-1v23c5-2 12-2 16 1 4-3 11-3 16-1V10c-5-2-12-2-16 1zM22 11v23"/></svg>이클래스</a></li>
     <li><a href="#"><svg viewBox="0 0 44 44"><path d="M11 5h16l8 8v26H11z"/><path d="M27 5v8h8M17 21h12M17 27h12M17 33h8"/></svg>증명서 발급</a></li>
-  </ul></section>
+  </ul></div></section>
 
-  <footer class="ft"><div class="in">
-    <div class="links"><a href="#">개인정보처리방침</a><a href="#">개인정보목적외 이용제공대장</a><a href="#">대학정보공시</a><a href="#">이메일무단수집거부</a></div>
-    <div class="div"></div>
-    <div class="sel" style="left:1016px">주요사이트</div><div class="sel" style="left:1190px">학과사이트</div>
-    <p class="addr">[38066] 경북 경주시 동대로 123 동국대학교 WISE캠퍼스 영어영문학과 / T.054-770-2128<br>COPYRIGHT ⓒ 2026 DONGGUK UNIVERSITY WISE ALL RIGHTS RESERVED.</p>
-    <a class="sns" style="left:1175px;background:#3B5998" href="#">f</a>
-    <a class="sns" style="left:1223px;background:#2DB400;font-size:11px" href="#">blog</a>
-    <a class="sns" style="left:1272px;background:linear-gradient(45deg,#F9A03F,#E1306C 55%,#7A3FC9)" href="#">◎</a>
-    <a class="sns" style="left:1320px;background:#E52D27;font-size:13px" href="#">▶</a>
+  <footer class="ft"><div class="wrap">
+    <div class="ft-top"><div class="links"><a href="#">개인정보처리방침</a><a href="#">개인정보목적외 이용제공대장</a><a href="#">대학정보공시</a><a href="#">이메일무단수집거부</a></div><div class="sels"><div class="sel">주요사이트</div><div class="sel">학과사이트</div></div></div>
+    <div class="ft-bot"><p>[38066] 경북 경주시 동대로 123 동국대학교 WISE캠퍼스 영어영문학과 / T.054-770-2128<br>COPYRIGHT ⓒ 2026 DONGGUK UNIVERSITY WISE ALL RIGHTS RESERVED.</p>
+      <div class="sns"><a style="background:#3B5998" href="#">f</a><a style="background:#2DB400" href="#">blog</a><a style="background:linear-gradient(45deg,#F9A03F,#E1306C 55%,#7A3FC9)" href="#">◎</a><a style="background:#E52D27" href="#">▶</a></div></div>
   </div></footer>
 
-</div></div>
-
 <div class="tag" id="tag">학생 과제용 <b>비공식 리디자인 시안</b>입니다. 동국대학교·영어영문학과의 공식 사이트가 아닙니다.<button id="tagx" aria-label="닫기">닫기</button></div>
-
 <script>
 (function(){
-  var vp=document.getElementById('viewport'), page=document.getElementById('page'), root=document.documentElement;
+  var root=document.documentElement;
   var stage=document.getElementById('stage');
   var pics=[0,1,2].map(function(i){return document.getElementById('p'+i);});
   var rings=[0,1,2].map(function(i){return document.getElementById('r'+i);});
@@ -376,10 +373,8 @@
   var big=0, timer=null, moving=null;
 
   function fit(){
-    var w=window.innerWidth, k=Math.min(1,w/1480);
-    page.style.width=(w/k)+'px';
-    page.style.transform=k<1?'scale('+k+')':'none';
-    vp.style.height=(page.offsetHeight*k)+'px';
+    var w=window.innerWidth;
+    root.style.setProperty('--k',Math.min(1,w/1480));
     root.style.setProperty('--ex',Math.max(0,(w-1480)/2)+'px');
   }
   function layout(b){
