@@ -48,46 +48,52 @@
   .wise{margin-left:auto;flex:none;height:40px;border-radius:8px;background:var(--navy);color:#fff;font-size:var(--fs-sm);font-weight:700;display:flex;align-items:center;gap:8px;padding:0 16px}
   .wise svg{width:18px;height:18px}
 
-  /* ---------- 히어로 ---------- */
-  .hero{position:relative;height:calc(682px*var(--k));background:var(--navy);overflow:hidden}
-  .hero .in{position:relative;width:1480px;height:682px;margin:0 auto;transform:scale(var(--k));transform-origin:0 0}
+  /* ---------- 히어로 (반응형) ----------
+     높이는 화면 폭에 따라 변하고, 모든 위치·크기는 히어로 박스 기준(cqw=가로 1%, cqh=세로 1%).
+     글자는 clamp 토큰이라 비례 축소가 아니라 범위 안에서만 변함. */
+  .hero{position:relative;height:clamp(520px,46.08vw,760px);container-type:size;--wh:clamp(56px,6vw,90px);
+        --tx:calc((100cqw - min(1240px,83.78cqw))/2);
+        --L:calc(var(--tx) + min(28.4cqw,420px));--d1:min(5.95cqw,88px);--d2:min(.81cqw,12px);
+        background:var(--navy);overflow:hidden}
+  .hero .in{position:absolute;inset:0}
   /* 사진 3장: 항상 큰 칸 크기로 놓고, 작은 카드는 transform(이동·회전·축소)+clip-path(잘라내기)로 만든다 → 레이아웃 재계산 없음 */
-  :root{--B:calc(940px + var(--ex))}
-  .pic{position:absolute;left:540px;top:0;width:var(--B);height:682px;overflow:hidden;background:var(--navy);
-       --ox:calc((var(--B) - 531px)*var(--p) + 265.5px);transform-origin:var(--ox) 341px;will-change:transform,clip-path;backface-visibility:hidden;
+  .pic{--bw:calc(100cqw - var(--L));--cw:77.9cqh;--ox:calc((var(--bw) - var(--cw))*var(--p) + var(--cw)/2);
+       position:absolute;left:var(--L);top:0;width:var(--bw);height:100cqh;overflow:hidden;background:var(--navy);
+       transform-origin:var(--ox) 50cqh;will-change:transform,clip-path;backface-visibility:hidden;
        transition-property:transform,clip-path;transition-duration:calc(var(--move)*var(--s));
        transition-timing-function:cubic-bezier(.65,0,.2,1)}
   .pic img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--pc)}
   .pic.s0{z-index:1;transform:translate(0,0) rotate(0deg) scale(1);clip-path:inset(0 0 0 0 round 0px)}
-  /* 카드: 바깥 190x244 → 세로 682가 244가 되는 배율 0.3578, 가로는 531px만 남기고 자름(--p = 어느 쪽을 남길지) */
-  .pic.s1{z-index:3;transform:translate(calc(-1.7px - var(--ox)),-120.7px) rotate(4deg) scale(.3578);
-          clip-path:inset(0 calc((var(--B) - 531px)*(1 - var(--p))) 0 calc((var(--B) - 531px)*var(--p)) round 28px)}
-  .pic.s2{z-index:3;transform:translate(calc(89.25px - var(--ox)),127.9px) rotate(-3deg) scale(.3578);
-          clip-path:inset(0 calc((var(--B) - 531px)*(1 - var(--p))) 0 calc((var(--B) - 531px)*var(--p)) round 28px)}
+  /* 카드: 높이 35.78cqh, 너비 27.9cqh → 세로 100cqh가 35.78cqh가 되는 배율 .3578, 가로는 77.9cqh만 남기고 자름 */
+  .pic.s1{z-index:3;transform:translate(calc(12.668cqh - var(--d1) - var(--ox)),-17.68cqh) rotate(4deg) scale(.3578);
+          clip-path:inset(0 calc((var(--bw) - var(--cw))*(1 - var(--p))) 0 calc((var(--bw) - var(--cw))*var(--p)) round 4.1cqh)}
+  .pic.s2{z-index:3;transform:translate(calc(14.867cqh - var(--d2) - var(--ox)),18.73cqh) rotate(-3deg) scale(.3578);
+          clip-path:inset(0 calc((var(--bw) - var(--cw))*(1 - var(--p))) 0 calc((var(--bw) - var(--cw))*var(--p)) round 4.1cqh)}
   #p0{--pc:80% 30%;--p:.8}
   #p1,#p2{--pc:50% 40%;--p:.5}
-  /* 큰 칸 왼쪽 남색 페이드 (사진 위에 고정) */
-  .fade{position:absolute;left:540px;top:0;width:300px;height:682px;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(11,16,48,1),rgba(11,16,48,0))}
+  /* 큰 칸 왼쪽 남색 페이드 */
+  .fade{position:absolute;left:var(--L);top:0;width:20cqw;height:100cqh;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(11,16,48,1),rgba(11,16,48,0))}
   /* 카드 흰 테두리·그림자·캡션: 사진 위에 얹는 별도 레이어(이동이 끝나면 나타남) */
   .ring{position:absolute;z-index:4;pointer-events:none;overflow:hidden;opacity:1;transition:opacity .3s ease .05s}
-  .ring.s0{left:540px;top:0;width:var(--B);height:682px}
-  .ring.s1{left:452px;top:92px;width:190px;height:244px;transform:rotate(4deg);transform-origin:0 0;border:6px solid #fff;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-  .ring.s2{left:528px;top:352px;width:190px;height:244px;transform:rotate(-3deg);transform-origin:0 0;border:6px solid #fff;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-  .ring.s1::after,.ring.s2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:82px;background:linear-gradient(0deg,rgba(11,16,48,.9),rgba(11,16,48,0))}
-  .cap{position:absolute;left:12px;bottom:10px;z-index:3;color:#fff;font-size:16px;font-weight:700}
-  .ring.s0 .cap{left:auto;right:28px;bottom:104px;font-size:18px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .ring.s0{left:var(--L);top:0;width:calc(100cqw - var(--L));height:100cqh}
+  .ring.s1,.ring.s2{width:27.9cqh;height:35.78cqh;transform-origin:0 0;border:clamp(4px,.88cqh,6px) solid #fff;border-radius:clamp(8px,1.47cqh,10px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .ring.s1{left:calc(var(--L) - var(--d1));top:13.5cqh;transform:rotate(4deg)}
+  .ring.s2{left:calc(var(--L) - var(--d2));top:51.6cqh;transform:rotate(-3deg)}
+  .ring.s1::after,.ring.s2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(11,16,48,.9),rgba(11,16,48,0))}
+  .cap{position:absolute;left:12px;bottom:10px;z-index:3;color:#fff;font-size:var(--fs-md);font-weight:700;line-height:1.3}
+  .ring.s0 .cap{left:auto;right:clamp(16px,1.9cqw,28px);bottom:calc(var(--wh) + 16px);font-size:var(--fs-lg);text-shadow:0 1px 8px rgba(0,0,0,.55)}
   .moving .ring{opacity:0;transition:opacity .12s ease}
 
-  .txt{position:absolute;left:120px;top:125px;width:340px;z-index:5}
-  .eyebrow{font-size:18px;font-weight:700;color:var(--orange);margin-bottom:20px}
-  h1{font-size:48px;line-height:60px;font-weight:700;color:#fff;margin-bottom:20px;letter-spacing:-.01em}
+  .txt{position:absolute;left:var(--tx);top:0;bottom:calc(var(--wh)*.55);width:min(22cqw,320px);min-width:240px;z-index:5;display:flex;flex-direction:column;justify-content:center}
+  .eyebrow{font-size:var(--fs-lg);font-weight:700;color:var(--orange);margin-bottom:clamp(12px,1.35cqw,20px);line-height:1.4}
+  h1{font-size:clamp(36px,3.24vw,48px);line-height:1.25;font-weight:700;color:#fff;margin-bottom:clamp(12px,1.35cqw,20px);letter-spacing:-.01em}
   h1 span{display:block}
   h1 em{font-style:normal;color:var(--orange)}
-  .desc{font-size:18px;line-height:30px;color:rgba(255,255,255,.95);margin-bottom:20px}
-  .cta{display:inline-flex;align-items:center;background:var(--orange);color:var(--navy);font-weight:700;font-size:18px;padding:12px 26px;border-radius:8px;transition:filter .2s}
+  .desc{font-size:var(--fs-lg);line-height:1.65;color:rgba(255,255,255,.95);margin-bottom:clamp(14px,1.35cqw,20px)}
+  .cta{align-self:flex-start;display:inline-flex;align-items:center;background:var(--orange);color:var(--navy);font-weight:700;font-size:var(--fs-lg);padding:12px 26px;border-radius:8px;transition:filter .2s}
   .cta:hover{filter:brightness(1.08)}
 
-  .slide{position:absolute;left:120px;top:556px;z-index:5;display:flex;align-items:center;gap:12px;color:#fff;font-size:16px;font-weight:700}
+  .slide{position:absolute;left:var(--tx);bottom:calc(var(--wh) + 24px);z-index:5;display:flex;align-items:center;gap:12px;color:#fff;font-size:var(--fs-md);font-weight:700}
   .bars{display:flex;gap:6px;align-items:center}
   .bars button{position:relative;display:block;height:4px;width:20px;border:0;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;cursor:pointer;padding:0;transition:width .4s ease}
   .bars button::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
@@ -97,8 +103,7 @@
   .bars:not(.run) button.on::after{transform:scaleX(1)}
   @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-  .wave{position:absolute;left:0;bottom:-1px;width:100%;height:calc(90px*var(--k));z-index:6;display:block}
-  .wave.s{height:clamp(32px,3.4vw,50px)}
+  .hero>.wave{position:absolute;left:0;bottom:-1px;width:100%;height:var(--wh);z-index:6}
 
   @keyframes photoIn{from{opacity:0}to{opacity:1}}
   @keyframes photoZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
@@ -372,11 +377,7 @@
   var INTERVAL=4000, MOVE=900, INTRO=2900;
   var big=0, timer=null, moving=null;
 
-  function fit(){
-    var w=window.innerWidth;
-    root.style.setProperty('--k',Math.min(1,w/1480));
-    root.style.setProperty('--ex',Math.max(0,(w-1480)/2)+'px');
-  }
+  function fit(){}
   function layout(b){
     var slot=[];slot[b]='s0';slot[(b+1)%3]='s1';slot[(b+2)%3]='s2';
     pics.forEach(function(p,i){p.className='pic '+slot[i];});
